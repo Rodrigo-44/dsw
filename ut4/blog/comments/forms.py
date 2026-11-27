@@ -3,7 +3,7 @@ from django import forms
 from .models import Comment
 
 
-class AddCommentForm(forms.Modelforms):
+class AddCommentForm(forms.ModelForm):
     class Meta:
         model = Comment
         fields = ('content',)
@@ -13,3 +13,4 @@ class AddCommentForm(forms.Modelforms):
         comment.post = post
         comment.user = user
         comment = super().save(*args, **kwargs)
+        return comment

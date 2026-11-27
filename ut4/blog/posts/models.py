@@ -1,10 +1,11 @@
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models.functions import Length
 from django.urls import reverse
 from django.utils.text import slugify
 
-from .validators import cacharacter_post, validate_title
+from .validators import validate_chars, validate_title
 
 
 class PostLabelingDetail(models.Model):
@@ -20,6 +21,32 @@ class PostLabelingDetail(models.Model):
     )
     reason = models.CharField(max_length=256)
     labeled_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('post', 'label')
+
+    def __str__(self):
+        return f'{self.reason} ({self.labeled_at.strftime("%d-%m-%Y")})'
+
+
+class PostManager(models.Manager):
+    def with_length(self):
+        return self.annotate(length=Length('content'))
+
+
+class TechPostManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(content__icontains='technology')
+
+
+class CodePostManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(content__icontains='code')
+
+
+# class PublishedPostManager(models.Manager):
+#     def get_queryset(self):
+#         return super().get_queryset().filter()
 
 
 class Post(models.Model):
@@ -39,9 +66,10 @@ class Post(models.Model):
         GOOD = 4
         EXCELLENT = 5
 
+    pid = models.CharField(max_length=256, unique=True)
     title = models.CharField(max_length=256, validators=[validate_title])
     slug = models.SlugField(max_length=256, unique=True)
-    content = models.TextField(validators=[cacharacter_post])
+    content = models.TextField(validators=[validate_chars])
     published = models.BooleanField(default=False)
     cover = models.ImageField(
         upload_to='covers',
@@ -67,7 +95,11 @@ class Post(models.Model):
         default=DEFAULT_RANK,
     )
 
-    # -created_ad
+    objects = models.Manager()
+    tech = TechPostManager()
+    code = CodePostManager()
+    # publish = PublishedPostManager()
+
     class Meta:
         ordering = ['title']
         unique_together = ['title', 'slug']
@@ -88,10 +120,9 @@ class Post(models.Model):
         VERY_BAD_COLOR = 'FF6347'
         BAD_COLOR = '654321'
         AVERAGE_COLOR = 'EDD84F'
-        GOOD_COLOR = '365A6E'
+        GOOD_COLOR = '395A6E'
         EXCELLENT_COLOR = '528532'
         NO_RATING_COLOR = '000000'
-
         match self.rating:
             case self.Rating.VERY_BAD:
                 color = VERY_BAD_COLOR
@@ -105,11 +136,13 @@ class Post(models.Model):
                 color = EXCELLENT_COLOR
             case _:
                 color = NO_RATING_COLOR
+
         return f'#{color}'
 
     def clean(self):
         if self.slug != slugify(self.title):
             raise ValidationError("Slug does not match with title's slugify")
-    
-    def content_label(self):
-        
+
+        # que aparezca en el contenido la categoria
+        if self.category.lower() not in self.content.lower():
+            raise ValidationError('The content must contain the category name')

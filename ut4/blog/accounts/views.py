@@ -1,5 +1,4 @@
-from django contrib import messages
-from pyexpat.errors import messages
+from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import redirect, render
 
@@ -8,6 +7,7 @@ from .forms import LoginForm, SignupForm
 
 def user_login(request):
     FALLBACK_REDIRECT = 'index'
+
     if request.user.is_authenticated:
         return redirect(FALLBACK_REDIRECT)
     if request.method == 'POST':
@@ -18,11 +18,12 @@ def user_login(request):
                 login(request, user)
                 return redirect(request.GET.get('next', FALLBACK_REDIRECT))
             else:
-                #form.add_error(None, 'Incorrect username or password.')
-                messages.error(request, '')
+                messages.success(request, 'Holi que tal')
+                messages.error(request, 'Incorrect username or password')
+                # form.add_error(None, 'Incorrect username or password.')
     else:
         form = LoginForm()
-    return render(request, 'accounts/login.html', {'form': form})
+    return render(request, 'accounts/login.html', {'form': form, 'subtitle': 'Inicio de sesión'})
 
 
 def user_logout(request):
@@ -44,8 +45,4 @@ def user_signup(request):
             return redirect(FALLBACK_REDIRECT)
     else:
         form = SignupForm()
-    return render(
-        request,
-        'accounts/signup.html',
-        {'form': form},
-    )
+    return render(request, 'accounts/signup.html', {'form': form, 'subtitle': 'Registro'})

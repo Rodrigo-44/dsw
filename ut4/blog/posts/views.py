@@ -1,10 +1,8 @@
-from blog.comments.forms import AddCommentForm
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
-from django.contrib import messages
 
-
-from django.shortcuts import render
+from comments.forms import AddCommentForm
 
 from .forms import AddPostForm
 from .models import Post
@@ -27,35 +25,36 @@ def post_list(request):
 
 @login_required
 def post_detail(request, post: Post):
-
     comment_form = AddCommentForm()
-    context = {
-        'post': post,
-    }
-    return render(request, 'posts/post/detail.html', {'post': post})
+    context = {'post': post, 'comment_form': comment_form}
+    return render(request, 'posts/post/detail.html', context)
 
 
+@login_required
 def add_post(request):
     if request.method == 'POST':
         if (form := AddPostForm(request.POST, request.FILES)).is_valid():
             post = form.save()
-            messages.success(request, 'Enhorabuena tienes un nuevo post')
+            messages.success(request, 'Enhorabuena tines un nuevos post')
             return redirect(post)
             # return redirect('posts:post-list')
     else:
         form = AddPostForm()
-    return render(request, 'posts/post/add.html', {'form': form, 'subtitle': 'Add Post'})
+    return render(request, 'posts/post/add.html', {'form': form})
 
 
-def add_comments(request, post: Post):
+def add_comment(request, post: Post):
     if (form := AddCommentForm(request.POST)).is_valid():
         form.save(post, request.user)
     return redirect(post)
 
-def edit_post(request, post:Post):
-    if request._
 
 def delete_post(request, post: Post):
-    post.delete() # Pones esto pq el conversor que acabamos de crear ya lo buscamo y si no devuelve un error 404
-    messages.success(request, 'Post deleted successfully')
+    post.delete()
+    messages.success(request, 'Post eliminado')
     return redirect('posts:post-list')
+
+
+def posts_by_category(request, post_category: str):
+    posts = Post.objects.filter(category=post_category)
+    return render(request, 'posts/post/list.html', {'posts': posts})

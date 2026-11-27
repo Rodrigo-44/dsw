@@ -1,0 +1,204 @@
+[
+{
+  "model": "posts.postlabelingdetail",
+  "pk": 1,
+  "fields": {
+    "post": 11,
+    "label": 1,
+    "reason": "Python is cool tech",
+    "labeled_at": "2026-11-19T16:01:38.718Z"
+  }
+},
+{
+  "model": "posts.postlabelingdetail",
+  "pk": 3,
+  "fields": {
+    "post": 3,
+    "label": 1,
+    "reason": "Probando etiquetas",
+    "labeled_at": "2026-11-19T16:15:39.035Z"
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 1,
+  "fields": {
+    "title": "Check out the new Django version",
+    "slug": "check-out-the-new-django-version",
+    "content": "Awesome features of the last release of Django",
+    "published": false,
+    "cover": "covers/gato.jpeg",
+    "category": "SOC",
+    "rating": 4,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 2,
+  "fields": {
+    "title": "Understanding URL routing in Django",
+    "slug": "understanding-url-routing-in-django",
+    "content": "Learn how Django URL patterns work and how to organize routes for scalable applications.",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 3,
+  "fields": {
+    "title": "Working with function-based views in Django",
+    "slug": "working-with-function-based-views-in-django",
+    "content": "Learn how to handle requests and responses using function-based views in Django applications.",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "EDU",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 4,
+  "fields": {
+    "title": "Mastering Django templates",
+    "slug": "mastering-django-templates",
+    "content": "Understand template inheritance, context variables, and best practices for clean frontend rendering.",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 5,
+  "fields": {
+    "title": "Working with forms in Django",
+    "slug": "working-with-forms-in-django",
+    "content": "Learn how to create, validate, and process forms using Django forms and ModelForms.",
+    "published": true,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 6,
+  "fields": {
+    "title": "Django super forms",
+    "slug": "django-super-forms",
+    "content": "Django forms are awesome!",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 7,
+  "fields": {
+    "title": "Django forms with class",
+    "slug": "django-forms-with-class",
+    "content": "Django allows class forms and are also awesome!",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 8,
+  "fields": {
+    "title": "New post with form save",
+    "slug": "new-post-with-form-save",
+    "content": "form save",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 9,
+  "fields": {
+    "title": "Django makes it very simple",
+    "slug": "django-makes-it-very-simple",
+    "content": "You can save related objects quite fast",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 10,
+  "fields": {
+    "title": "New post with super cover 2",
+    "slug": "new-post-with-super-cover-2",
+    "content": "super cover",
+    "published": false,
+    "cover": "covers/gato_X7mSEsU.jpeg",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 11,
+  "fields": {
+    "title": "Python",
+    "slug": "python",
+    "content": "Now is better than never",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 12,
+  "fields": {
+    "title": "Midjourney",
+    "slug": "midjourney",
+    "content": "Awesome images",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 13,
+  "fields": {
+    "title": "Testing signals",
+    "slug": "testing-signals",
+    "content": "A new signal is coming",
+    "published": false,
+    "cover": "covers/nocover.png",
+    "category": "SOC",
+    "rating": 3,
+    "rank": 3
+  }
+}
+]

@@ -28,11 +28,11 @@ create-su username="admin" password="admin" email="admin@example.com":
     from django.contrib.auth.models import User
     user, _ = User.objects.get_or_create(username="{{ username }}")
     user.email = "{{ email }}"
-    user.set_password("{{ password }}") 
+    user.set_password("{{ password }}")
     user.is_superuser = True
     user.is_staff = True
     user.save()
-    ' 
+    '
     echo "✔ Created superuser → {{ username }}:{{ password }}"
 
 # Add a new app and install it on settings.py
@@ -50,7 +50,6 @@ alias mm:=makemigrations
 [group('migrations')]
 makemigrations app="":
     uv run manage.py makemigrations {{app}}
-
 
 alias sm:=showmigrations
 # Show model migrations
@@ -70,6 +69,28 @@ alias dbsh:=dbshell
 dbshell:
     uv run manage.py dbshell
 
+# Launch a database command (enclosed with '')
 [group('shell')]
 dbcmd command:
     uv run manage.py dbshell -- '{{ command }}'
+
+# Zip project
+[group('utils')]
+zip:
+    zip -r "$(basename "$PWD").zip" . \
+    -x ".venv/*" \
+        ".git/*" \
+        "__pycache__/*" \
+        "*/__pycache__/*" \
+        "*.py[cod]" \
+        "*.egg-info/*" \
+        ".pytest_cache/*" \
+        ".mypy_cache/*" \
+        ".ruff_cache/*" \
+        ".tox/*" \
+        ".nox/*" \
+        ".coverage" \
+        "htmlcov/*" \
+        "*.log" \
+        ".DS_Store" \
+        "*/.DS_Store"

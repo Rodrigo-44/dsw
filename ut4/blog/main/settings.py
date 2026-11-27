@@ -20,12 +20,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-pbjz=ol2lffa%knci0^q(*)0o@3x6r$js$t9#gwu68x^=@k372'
+SECRET_KEY = 'django-insecure-poiql^lh^k+%sc*ing_(toq@mh^lfbm!(+53p+dna#z7st2xs!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
 # Application definition
@@ -37,7 +37,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # Custom
     'posts.apps.PostsConfig',
     'shared.apps.SharedConfig',
     'accounts.apps.AccountsConfig',
@@ -68,6 +67,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'posts.context_processors.last_post',
             ],
             #'string_if_invalid': 'Missing variable: %s',
         },
@@ -104,6 +104,18 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
+    {
+        'NAME': 'accounts.validators.PasswordMinimumLengthValidator',
+    },
+    {
+        'NAME': 'accounts.validators.LetterInPasswordValidator',
+    },
+    {
+        'NAME': 'accounts.validators.DigitInPasswordValidator',
+    },
+    {
+        'NAME': 'accounts.validators.SymbolInPasswordValidator',
+    },
 ]
 
 
@@ -135,7 +147,5 @@ MAILERS = {
 }
 
 LOGIN_URL = 'login'
-
 MEDIA_ROOT = BASE_DIR / 'media'
-
 MEDIA_URL = 'media/'

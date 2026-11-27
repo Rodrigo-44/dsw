@@ -9,6 +9,7 @@ class Comment(models.Model):
         related_name='comments',  # Nombre relacionado
         on_delete=models.CASCADE,  # Acción de borrado
     )
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         related_name='comments',
@@ -17,6 +18,5 @@ class Comment(models.Model):
         null=True,
     )
 
-
-def __str__(self):
-    return self.content
+    def __str__(self):
+        return self.content

@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
 
 
 class LoginForm(forms.Form):
@@ -19,3 +20,8 @@ class SignupForm(forms.ModelForm):
         user.set_password(self.cleaned_data['password'])
         user = super().save(*args, **kwargs)
         return user
+
+    def clean_password(self):
+        password = self.cleaned_data['password']
+        validate_password(password)
+        return password
