@@ -49,3 +49,18 @@ class SymbolInPasswordValidator(ItemInPassword):
             raise ValidationError(
                 f'Password must contain at least one of these symbols: {self.symbols}'
             )
+
+
+class SecretWordValidator(ItemInPassword):
+    # Comprueba que el password contenga una palabra secreta
+    SECRET_WORD = ['pelu', 'carlos', 'pablinssss', 'foo']
+
+    def __init__(self, symbols=SECRET_WORD):
+        self.symbols = symbols
+
+    def validate(self, password, user=None):
+
+        if not self.check_item(password, self.symbols):
+            raise ValidationError(
+                f'Password must contain at least one of these symbols: {self.symbols}'
+            )

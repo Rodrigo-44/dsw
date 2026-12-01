@@ -1,4 +1,5 @@
 from django.urls import path, re_path, register_converter
+from django.utils.translation import gettext_lazy as _
 
 from . import converters, views
 
@@ -8,7 +9,7 @@ register_converter(converters.PostConverter, 'post')
 
 urlpatterns = [
     path('', views.post_list, name='post-list'),
-    path('add/', views.add_post, name='add-post'),
+    path(_('add/'), views.add_post, name='add-post'),
     path('<post:post>/', views.post_detail, name='post-detail'),
     path('<post:post>/delete/', views.delete_post, name='delete-post'),
     path('<post:post>/comments/add/', views.add_comment, name='add-comment'),

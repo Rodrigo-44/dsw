@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 
 from comments.forms import AddCommentForm
 
@@ -35,7 +36,7 @@ def add_post(request):
     if request.method == 'POST':
         if (form := AddPostForm(request.POST, request.FILES)).is_valid():
             post = form.save()
-            messages.success(request, 'Enhorabuena tines un nuevos post')
+            messages.success(request, _('Enhorabuena tines un nuevos post'))
             return redirect(post)
             # return redirect('posts:post-list')
     else:

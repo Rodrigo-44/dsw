@@ -1,6 +1,9 @@
 {
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "lucide-static": "^1.85.0",
     "tailwindcss": "^4.3.5"
   }
 }

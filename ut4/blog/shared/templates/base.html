@@ -5,9 +5,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{% static 'bootstrap/dist/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'bootstrap-icons/font/bootstrap-icons.min.css' %}">
+    {% comment %} <link rel="stylesheet" href="{% static 'css/tailwind.css' %}"> {% endcomment %}
+    {% comment %} <link rel="stylesheet" href="{% static 'lucide-static/font/lucide.css' %}"> {% endcomment %}
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {% comment %} <link rel="preconnect" href="https://fonts.googleapis.com"> {% endcomment %}
+    {% comment %} <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> {% endcomment %}
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
     <title>{% if title %}{{ title }} | {% endif %}Blog</title>
     <style>
@@ -17,7 +21,7 @@
     </style>
   </head>
 
-  <body>
+  <body class="bg-violet-300">
     {% include "header.html"%}
     {% include "messages.html" %}
     {{ last_post }}
@@ -26,5 +30,6 @@
         {% block content %}{% endblock %}
     </div>
   </body>
+  <script type="text/javascript" src="{% static 'bootstrap/dist/js/bootstrap.bundle.min.js' %}"></script>
 </html>
 

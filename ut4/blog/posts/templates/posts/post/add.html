@@ -11,9 +11,24 @@
 
 {%endblock%} {% endcomment %}
 
-<h1>Add post</h1>
+{% comment %} <h1>Add post</h1>
 <form method="post" novalidate>
     {% csrf_token %}
     {{ form }}
     <input type="submit" value="Enviar">
+</form> {% endcomment %}
+
+{% extends "base.html" %}
+{% load i18n %}
+
+
+
+{% block content %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">{% translate "Add post" %}</button>
+
+
 </form>
+{% endblock %}

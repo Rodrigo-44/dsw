@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load shared_extras %}
 {% load post_extras %}
 {% block content %}
     <p>Created by {{author}}</p>
     {% for post in posts %}
-        <h3>{{ post }}</h3>   
+        <li><i class="bi bi-at"></i> {{ post }}</li>
         <div class='category'>{{post.get_category_display}}</div>
         <div class='rating' style='background-color:{{post.rating_color}}'>{{post.get_rating_display}}</div>
-        <p>Read more <a href="{{ post.get_absolute_url }}">({{ post }})</a> Longitud del post: {{ post|post_size }} </p>
+        <p>Read more <a href="{{ post.get_absolute_url }}" class="btn btn-warning">{{ post }}</a> Longitud del post: {{ post|post_size }} </p>
         <p>{{ post|post_link }}</p>
     {% endfor %}
 {% endblock %}
