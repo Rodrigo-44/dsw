@@ -20,15 +20,17 @@
 
 {% extends "base.html" %}
 {% load i18n %}
-
+{% load crispy_forms_tags %}
 
 
 {% block content %}
+<form method="post">
+    {{ form|crispy }}
+    <button type="submit" class="btn btn-primary">Add post</button>
+</form>
 <form method="post" novalidate>
     {% csrf_token %}
     {{ form }}
     <button type="submit">{% translate "Add post" %}</button>
-
-
 </form>
 {% endblock %}

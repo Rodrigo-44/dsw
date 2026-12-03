@@ -1,35 +1,39 @@
 {% load static %}
-
+{% load shared_extras %}
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="{% static 'bootstrap/dist/css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'bootstrap-icons/font/bootstrap-icons.min.css' %}">
-    {% comment %} <link rel="stylesheet" href="{% static 'css/tailwind.css' %}"> {% endcomment %}
-    {% comment %} <link rel="stylesheet" href="{% static 'lucide-static/font/lucide.css' %}"> {% endcomment %}
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
-    {% comment %} <link rel="preconnect" href="https://fonts.googleapis.com"> {% endcomment %}
-    {% comment %} <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> {% endcomment %}
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-    <title>{% if title %}{{ title }} | {% endif %}Blog</title>
-    <style>
-      body {
-      text-align: center;
-      }
-    </style>
-  </head>
+ <head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   {% comment %} <link rel="stylesheet" href="{% static 'bootstrap/dist/css/bootstrap.min.css' %}">
+   <link rel="stylesheet" href="{% static 'bootstrap-icons/font/bootstrap-icons.min.css' %}"> {% endcomment %}
+   <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+   <link rel="stylesheet" href="{% static 'lucide-static/font/lucide.css' %}">
+   {% comment %} <link rel="stylesheet" href="{% static 'css/base.css' %}"> {% endcomment %}
+   {% comment %} <link rel="preconnect" href="https://fonts.googleapis.com"> {% endcomment %}
+   {% comment %} <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> {% endcomment %}
+   {% comment %} <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet"> {% endcomment %}
+   <title>{% if title %}{{ title }} | {% endif %}Blog</title>
+   <style>
+     body {
+     text-align: center;
+     }
+   </style>
+ </head>
 
-  <body class="bg-violet-300">
-    {% include "header.html"%}
-    {% include "messages.html" %}
-    {{ last_post }}
 
-    <div class="container">
-        {% block content %}{% endblock %}
-    </div>
-  </body>
-  <script type="text/javascript" src="{% static 'bootstrap/dist/js/bootstrap.bundle.min.js' %}"></script>
-</html>
+ <body class="bg-violet-300">
+  {% include "header.html"%}
+  {% include "messages.html" %}
+  {% setlang %}
 
+   <div class="container">
+         
+       {% block content %}{% endblock %}
+   </div>
+ </body>
+<script type="text/javascript" src="{% static 'bootstrap/dist/js/bootstrap.bundle.min.js' %}"></script>
+<section class="last-post">
+   <p> El último posts es: {{ last_post }}
+ </section>
+ </html>

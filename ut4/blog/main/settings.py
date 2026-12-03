@@ -31,6 +31,7 @@ ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 # Application definition
 
 INSTALLED_APPS = [
+    'django_browser_reload',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -43,6 +44,9 @@ INSTALLED_APPS = [
     'comments.apps.CommentsConfig',
     'users.apps.UsersConfig',
     'labels.apps.LabelsConfig',
+    'crispy_forms',
+    'crispy_tailwind',
+    'sorl.thumbnail',
 ]
 
 MIDDLEWARE = [
@@ -53,6 +57,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
+    'django_browser_reload.middleware.BrowserReloadMiddleware',
 ]
 
 ROOT_URLCONF = 'main.urls'
@@ -151,3 +157,6 @@ MEDIA_ROOT = BASE_DIR / 'media'
 MEDIA_URL = 'media/'
 
 STATICFILES_DIRS = [BASE_DIR / 'node_modules']
+
+CRISPY_ALLOWED_TEMPLATES_PACKS = 'tailwind'
+CRISPY_TEMPLATES_PACKS = 'tailwind'

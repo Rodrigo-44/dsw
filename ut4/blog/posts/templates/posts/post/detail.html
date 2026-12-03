@@ -1,10 +1,14 @@
 {% extends "base.html" %}
+{% load thumbnail %}
 {% block content %}
 <div class="post-detail">
   <h2>{{ post.title.upper }}</h2>
   <a href="{% url 'posts:delete-post' post %}">Delete post</a>
 
-  <img src="{{ post.cover.url }}"/>
+  {% thumbnail post.cover "200x200" crop="center" format="PNG" as thumb %}
+    <img src="{{ thumb.url }}" alt="Post cover">
+  {% endthumbnail %}
+
   <p>{{ post.content }}</p>
 
   <h3>Comments</h3>
