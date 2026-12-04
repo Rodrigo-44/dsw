@@ -47,6 +47,8 @@ INSTALLED_APPS = [
     'crispy_forms',
     'crispy_tailwind',
     'sorl.thumbnail',
+    'markdownify.apps.MarkdownifyConfig',
+    'django_rq',
 ]
 
 MIDDLEWARE = [
@@ -147,11 +149,21 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
+    # 'default': {
+    #     'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    # },
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': 'email-service-host',
+            'use_tls': True,
+            'username': 'email-service-username',
+            'password': 'email-service-password',
+        },
     },
 }
 
+DEFAULT_FROM_EMAIL = 'default-from-email'
 LOGIN_URL = 'login'
 MEDIA_ROOT = BASE_DIR / 'media'
 MEDIA_URL = 'media/'
@@ -160,3 +172,36 @@ STATICFILES_DIRS = [BASE_DIR / 'node_modules']
 
 CRISPY_ALLOWED_TEMPLATES_PACKS = 'tailwind'
 CRISPY_TEMPLATES_PACKS = 'tailwind'
+MARKDOWNIFY = {
+    'default': {
+        'WHITELIST_TAGS': [
+            'a',
+            'abbr',
+            'acronym',
+            'b',
+            'blockquote',
+            'em',
+            'i',
+            'li',
+            'ol',
+            'p',
+            'pre',
+            'strong',
+            'ul',
+            'h1',
+            'h2',
+            'h3',
+            'h4',
+            'h5',
+            'h6',
+            'h7',
+        ]
+    }
+}
+RQ_QUEUES = {
+    'default': {
+        'HOST': 'localhost',
+        'PORT': 6379,
+        'DB': 0,
+    },
+}

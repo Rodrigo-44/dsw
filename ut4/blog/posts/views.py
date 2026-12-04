@@ -1,7 +1,10 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.mail import EmailMessage
 from django.shortcuts import redirect, render
+from django.template.loader import render_to_string
 from django.utils.translation import gettext as _
+from markdown import markdown
 
 from comments.forms import AddCommentForm
 
@@ -36,6 +39,18 @@ def add_post(request):
     if request.method == 'POST':
         if (form := AddPostForm(request.POST, request.FILES)).is_valid():
             post = form.save()
+            body = markdown(
+                render_to_string(
+                    'posts/emails/add.md',
+                    {'post': post},
+                )
+            )
+            email = EmailMessage(
+                subject='New post',
+                body=body,
+                to=['super@blog.com'],
+            )
+            email.send()
             messages.success(request, _('Enhorabuena tines un nuevos post'))
             return redirect(post)
             # return redirect('posts:post-list')

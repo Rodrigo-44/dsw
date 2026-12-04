@@ -5,6 +5,7 @@ from django.db.models.functions import Length
 from django.urls import reverse
 from django.utils.text import slugify
 
+from . import tasks
 from .validators import validate_chars, validate_title
 
 
@@ -108,6 +109,7 @@ class Post(models.Model):
         if self._state.adding:
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
+        tasks.post_stats.delay()
 
     def __str__(self):
         return self.title

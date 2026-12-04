@@ -5,12 +5,17 @@ requires-python = ">=3.14"
 dependencies = [
     "crispy-tailwind>=1.0.3",
     "django>=6.1.1",
+    "django-markdownify>=0.9.7",
+    "django-rq>=4.2.0",
     "pillow>=13.0.0",
+    "prettyconf>=3.3.0",
     "sorl-thumbnail>=13.5.0",
+    "weasyprint>=70.0",
 ]
 
 [dependency-groups]
 dev = [
     "django-browser-reload>=1.21.0",
     "ipython>=9.17.1",
+    "watchdog>=7.1.1",
 ]
